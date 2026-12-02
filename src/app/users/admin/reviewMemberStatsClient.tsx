@@ -18,6 +18,8 @@ import {
     refreshAllMemberPoints,
 } from "./reviewMemberStats/actions";
 import { isNewMemberMandatory } from "@/app/utils/eventPoints";
+import HolidayLogo from "@/app/components/HolidayLogo";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 export type MemberRecord = {
     id: number;
@@ -767,8 +769,8 @@ export default function ReviewMemberStatsClient({
                 onClick={() => setSelectedMemberId(m.id)}
                 className={`w-full text-left p-2 rounded-xl border transition-all flex flex-col gap-0.5 cursor-pointer ${
                     isSelected
-                        ? "bg-amber-50/70 border-amber-300 shadow-xs ring-1 ring-amber-300/50"
-                        : "bg-white/60 border-slate-200/70 hover:bg-slate-50/80 hover:border-slate-300/80"
+                        ? "bg-[#fff1f2] border-[#be123c] shadow-xs"
+                        : "bg-white border-[#eadcd4] hover:bg-[#f7efe8] hover:border-[#dcc6bb]"
                 }`}
             >
                 <div className="flex justify-between items-start gap-1">
@@ -797,7 +799,7 @@ export default function ReviewMemberStatsClient({
                         </span>
                     )}
                     {m.role?.toUpperCase() === "ADMIN" && (
-                        <span className="text-[8.5px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                        <span className="text-[8.5px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">
                             Exec
                         </span>
                     )}
@@ -822,17 +824,13 @@ export default function ReviewMemberStatsClient({
                 {/* Header Block */}
                 <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2">
                     <div className="flex items-center gap-3">
-                        <img
-                            src="/nobe_logo_f.svg"
-                            alt="NOBE Illinois"
-                            style={{ width: "48px", height: "48px" }}
-                        />
+                        <HolidayLogo size={48} />
                         <div>
                             <div className="flex items-center gap-2" style={{ marginBottom: "2px" }}>
                                 <p className="eyebrow" style={{ margin: 0 }}>NOBE Illinois Portal</p>
-                                <span className="fall-seasonal-badge">🍂 Fall 2026</span>
+                                <SeasonalBadge />
                             </div>
-                            <h1 className="page-title" style={{ fontSize: "2.0rem", fontWeight: 800, margin: 0 }}>Member Report Card</h1>
+                            <h1 className="page-title" style={{ fontSize: "1.875rem", fontWeight: 700, margin: 0 }}>Member Report Card</h1>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -913,7 +911,7 @@ export default function ReviewMemberStatsClient({
                                 type="button"
                                 onClick={handleDownloadRosterCsv}
                                 title="Download complete member roster as CSV"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-slate-800 border border-amber-200 text-[11px] font-extrabold uppercase tracking-wider transition-all shadow-2xs hover:shadow-xs cursor-pointer shrink-0"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-slate-800 border border-sky-200 text-[11px] font-extrabold uppercase tracking-wider transition-all shadow-2xs hover:shadow-xs cursor-pointer shrink-0"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -941,7 +939,7 @@ export default function ReviewMemberStatsClient({
                                 placeholder="Search members..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                className="w-full bg-slate-50 hover:bg-white border border-slate-200 rounded-xl pl-8 pr-7 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500/20 transition-all shadow-2xs"
+                                className="w-full bg-slate-50 hover:bg-white border border-slate-200 rounded-[10px] pl-8 pr-7 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]/20 transition-all shadow-2xs"
                             />
                             <svg className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                 <circle cx="11" cy="11" r="8" />
@@ -965,7 +963,7 @@ export default function ReviewMemberStatsClient({
                                 id="committee-filter"
                                 value={committeeFilter}
                                 onChange={(e) => setCommitteeFilter(e.target.value)}
-                                className="flex-1 min-w-0 bg-slate-50 hover:bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-amber-500 shadow-2xs cursor-pointer truncate"
+                                className="flex-1 min-w-0 bg-slate-50 hover:bg-white border border-slate-200 rounded-[10px] px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-[#9f1239] shadow-2xs cursor-pointer truncate"
                                 title="Filter by Committee"
                             >
                                 <option value="ALL">All Committees ({members.length})</option>
@@ -983,9 +981,9 @@ export default function ReviewMemberStatsClient({
                                 type="button"
                                 onClick={() => setGroupByCommittee(!groupByCommittee)}
                                 title={groupByCommittee ? "Switch to flat list" : "Group members by committee"}
-                                className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer flex items-center gap-1 shadow-2xs shrink-0 ${
+                                className={`px-2 py-1 rounded-[10px] text-xs font-bold border transition-all cursor-pointer flex items-center gap-1 shadow-2xs shrink-0 ${
                                     groupByCommittee
-                                        ? "bg-amber-100 text-amber-900 border-amber-300 shadow-xs"
+                                        ? "bg-[#fff1f2] text-[#881337] border-[#fecdd3] shadow-xs"
                                         : "bg-slate-50 hover:bg-white text-slate-600 border-slate-200"
                                 }`}
                             >
@@ -1039,7 +1037,7 @@ export default function ReviewMemberStatsClient({
                                         setCommitteeFilter("ALL");
                                         setSearch("");
                                     }}
-                                    className="text-[10px] text-amber-700 hover:text-amber-900 font-bold ml-auto px-1 hover:underline cursor-pointer"
+                                    className="text-[10px] text-[#9f1239] hover:text-[#881337] font-bold ml-auto px-1 hover:underline cursor-pointer"
                                     title="Reset all filters"
                                 >
                                     Reset
@@ -1059,7 +1057,7 @@ export default function ReviewMemberStatsClient({
                                                 setCommitteeFilter("ALL");
                                                 setSearch("");
                                             }}
-                                            className="mt-2.5 text-xs text-amber-700 font-bold hover:underline cursor-pointer inline-flex items-center gap-1"
+                                            className="mt-2.5 text-xs text-[#9f1239] font-bold hover:underline cursor-pointer inline-flex items-center gap-1"
                                         >
                                             Reset all filters
                                         </button>
@@ -1118,7 +1116,7 @@ export default function ReviewMemberStatsClient({
                                 <section className="panel flex flex-col gap-6" style={{ minHeight: "auto" }}>
                                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                                         <div className="flex gap-4 items-center">
-                                            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl font-bold text-amber-700 uppercase">
+                                            <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-2xl font-bold text-sky-700 uppercase">
                                                 {selectedMember.name?.charAt(0) || "?"}
                                             </div>
                                             <div>
@@ -1126,7 +1124,7 @@ export default function ReviewMemberStatsClient({
                                                     <h2 className="text-xl font-extrabold text-slate-800">{selectedMember.name}</h2>
                                                     <span className={`px-2 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-bold border ${
                                                         selectedMember.role?.toUpperCase() === "ADMIN"
-                                                            ? "bg-amber-100 text-amber-800 border-amber-300 font-extrabold"
+                                                            ? "bg-sky-100 text-sky-800 border-sky-300 font-extrabold"
                                                             : "bg-slate-100 text-slate-600 border-slate-200"
                                                     }`}>
                                                         {selectedMember.role || "MEMBER"}

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/app/utils/supabase/client";
+import HolidayLogo from "@/app/components/HolidayLogo";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 interface CheckInProgress {
   is_PM?: boolean;
@@ -129,14 +131,12 @@ export default function CheckInClient() {
       <div className="auth-shell">
         <div className="auth-card" style={{ maxWidth: "480px" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "16px" }}>
-            <img
-              src="/nobe_logo_f.svg"
-              alt="NOBE Illinois"
-              style={{ width: "52px", height: "52px", marginBottom: "10px" }}
-            />
+            <div style={{ marginBottom: "12px" }}>
+              <HolidayLogo size={56} />
+            </div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
               <p className="eyebrow" style={{ margin: 0 }}>Event Access</p>
-              <span className="fall-seasonal-badge">🍂 Fall 2026</span>
+              <SeasonalBadge />
             </div>
             <h1 className="page-title" style={{ fontSize: "2rem", textAlign: "center" }}>Event Check-In</h1>
             <p className="page-subtitle" style={{ textAlign: "center", marginTop: "6px" }}>
@@ -207,11 +207,10 @@ export default function CheckInClient() {
     <div className="auth-shell">
       <div className="auth-card" style={{ maxWidth: "520px", padding: "32px 28px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "20px" }}>
-          <img
-            src="/nobe_logo_f.svg"
-            alt="NOBE Illinois"
-            style={{ width: "52px", height: "52px", marginBottom: "8px" }}
-          />
+          <div style={{ marginBottom: "12px" }}>
+            <HolidayLogo size={56} />
+          </div>
+          <SeasonalBadge style={{ marginBottom: "8px" }} />
           <h1 className="page-title" style={{ fontSize: "1.9rem", textAlign: "center" }}>Event Check-In</h1>
         </div>
 
@@ -235,22 +234,22 @@ export default function CheckInClient() {
             {/* Event status banner */}
             <div
               style={{
-                padding: "14px 18px",
-                borderRadius: "20px",
+                padding: "16px",
+                borderRadius: "var(--radius-subcard)",
                 textAlign: "center",
                 background: checkInResult.already_checked_in
-                  ? "rgba(229, 138, 39, 0.12)"
-                  : "rgba(63, 122, 83, 0.12)",
+                  ? "#fffbeb"
+                  : "#f0fdf4",
                 border: checkInResult.already_checked_in
-                  ? "1px solid rgba(229, 138, 39, 0.28)"
-                  : "1px solid rgba(63, 122, 83, 0.28)",
+                  ? "1px solid #fde68a"
+                  : "1px solid #bbf7d0",
               }}
             >
               <p
                 style={{
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: "1.05rem",
-                  color: checkInResult.already_checked_in ? "#b45309" : "#29583b",
+                  color: checkInResult.already_checked_in ? "#b45309" : "#166534",
                   margin: 0,
                   display: "flex",
                   alignItems: "center",
@@ -258,7 +257,7 @@ export default function CheckInClient() {
                   gap: "6px",
                 }}
               >
-                {checkInResult.already_checked_in ? "⚠️ Already Checked In" : "✓ Attendance Confirmed"}
+                {checkInResult.already_checked_in ? "Already Checked In" : "Attendance Confirmed"}
               </p>
               <p
                 style={{
@@ -323,28 +322,28 @@ export default function CheckInClient() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "12px 16px",
-                  borderRadius: "18px",
-                  background: "rgba(147, 51, 234, 0.08)",
-                  border: "1px solid rgba(147, 51, 234, 0.2)",
+                  borderRadius: "var(--radius-subcard)",
+                  background: "#eef6fc",
+                  border: "1px solid #cae0f5",
                 }}
               >
                 <div>
                   <span
                     style={{
                       fontSize: "11px",
-                      background: "rgba(147, 51, 234, 0.16)",
-                      color: "#7e22ce",
-                      padding: "3px 9px",
-                      borderRadius: "10px",
-                      fontWeight: 800,
+                      background: "#dceefb",
+                      color: "#075985",
+                      padding: "3px 8px",
+                      borderRadius: "9999px",
+                      fontWeight: 700,
                       letterSpacing: "0.04em",
                       textTransform: "uppercase",
                     }}
                   >
                     Officer / Admin
                   </span>
-                  <p style={{ fontSize: "0.8rem", color: "#6b21a8", margin: "4px 0 0", fontWeight: 500 }}>
-                    Exempt from point requirements & strikes
+                  <p style={{ fontSize: "0.8rem", color: "#0c4a6e", margin: "4px 0 0", fontWeight: 500 }}>
+                    Exempt from point requirements &amp; strikes
                   </p>
                 </div>
               </div>
@@ -355,9 +354,9 @@ export default function CheckInClient() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "12px 16px",
-                  borderRadius: "18px",
-                  background: "rgba(147, 51, 234, 0.08)",
-                  border: "1px solid rgba(147, 51, 234, 0.22)",
+                  borderRadius: "var(--radius-subcard)",
+                  background: "#eef6fc",
+                  border: "1px solid #cae0f5",
                 }}
               >
                 <div>
@@ -365,30 +364,30 @@ export default function CheckInClient() {
                     <span
                       style={{
                         fontSize: "11px",
-                        background: "rgba(147, 51, 234, 0.18)",
-                        color: "#7e22ce",
-                        padding: "3px 9px",
-                        borderRadius: "10px",
-                        fontWeight: 800,
+                        background: "#dceefb",
+                        color: "#075985",
+                        padding: "3px 8px",
+                        borderRadius: "9999px",
+                        fontWeight: 700,
                         letterSpacing: "0.04em",
                         textTransform: "uppercase",
                       }}
                     >
                       Pledge Member (PM)
                     </span>
-                    <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#7e22ce" }}>
+                    <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#075985" }}>
                       4 + 4 Track
                     </span>
                   </div>
-                  <p style={{ fontSize: "0.8rem", color: "#6b21a8", margin: "4px 0 0", fontWeight: 500 }}>
+                  <p style={{ fontSize: "0.8rem", color: "#0c4a6e", margin: "4px 0 0", fontWeight: 500 }}>
                     Goal: 4 Professional + 4 Pooled Service/Social (8 pts total)
                   </p>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "#7e22ce" }}>
+                  <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "#075985" }}>
                     {totalGoal}
                   </span>
-                  <span style={{ fontSize: "0.72rem", color: "#7e22ce", display: "block", fontWeight: 600 }}>
+                  <span style={{ fontSize: "0.72rem", color: "#075985", display: "block", fontWeight: 600 }}>
                     pts goal
                   </span>
                 </div>
@@ -400,9 +399,9 @@ export default function CheckInClient() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "12px 16px",
-                  borderRadius: "18px",
-                  background: "rgba(229, 138, 39, 0.08)",
-                  border: "1px solid rgba(229, 138, 39, 0.22)",
+                  borderRadius: "var(--radius-subcard)",
+                  background: "var(--accent-soft)",
+                  border: "1px solid #fecdd3",
                 }}
               >
                 <div>
@@ -410,11 +409,11 @@ export default function CheckInClient() {
                     <span
                       style={{
                         fontSize: "11px",
-                        background: "rgba(229, 138, 39, 0.18)",
+                        background: "#ffe4e6",
                         color: "var(--accent-strong)",
-                        padding: "3px 9px",
-                        borderRadius: "10px",
-                        fontWeight: 800,
+                        padding: "3px 8px",
+                        borderRadius: "9999px",
+                        fontWeight: 700,
                         letterSpacing: "0.04em",
                         textTransform: "uppercase",
                       }}
@@ -430,7 +429,7 @@ export default function CheckInClient() {
                   </p>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--accent-strong)" }}>
+                  <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-strong)" }}>
                     {totalGoal}
                   </span>
                   <span style={{ fontSize: "0.72rem", color: "var(--muted)", display: "block", fontWeight: 600 }}>
@@ -549,7 +548,7 @@ function PointProgressRow({
       style={{
         padding: "14px 16px",
         borderRadius: "18px",
-        background: "rgba(255, 251, 247, 0.8)",
+        background: "var(--surface-alt)",
         border: "1px solid var(--border)",
       }}
     >
@@ -561,7 +560,7 @@ function PointProgressRow({
           marginBottom: "8px",
         }}
       >
-        <span style={{ fontWeight: 650, fontSize: "0.92rem", color: "var(--foreground)" }}>
+        <span style={{ fontWeight: 600, fontSize: "0.92rem", color: "var(--foreground)" }}>
           {label}
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -570,10 +569,10 @@ function PointProgressRow({
               style={{
                 fontSize: "10px",
                 fontWeight: 700,
-                color: "#7e22ce",
-                background: "rgba(147, 51, 234, 0.12)",
-                padding: "2px 7px",
-                borderRadius: "8px",
+                color: "#075985",
+                background: "#eef6fc",
+                padding: "2px 8px",
+                borderRadius: "9999px",
               }}
             >
               Exempt
@@ -584,12 +583,12 @@ function PointProgressRow({
                 fontSize: "10px",
                 fontWeight: 700,
                 color: "var(--success)",
-                background: "rgba(63, 122, 83, 0.12)",
-                padding: "2px 7px",
-                borderRadius: "8px",
+                background: "#dcfce7",
+                padding: "2px 8px",
+                borderRadius: "9999px",
               }}
             >
-              ✓ Met
+              Met
             </span>
           ) : (
             <span
@@ -597,15 +596,15 @@ function PointProgressRow({
                 fontSize: "10px",
                 fontWeight: 600,
                 color: "var(--muted)",
-                background: "rgba(107, 108, 112, 0.1)",
-                padding: "2px 7px",
-                borderRadius: "8px",
+                background: "#e2e8f0",
+                padding: "2px 8px",
+                borderRadius: "9999px",
               }}
             >
               {needed} needed
             </span>
           )}
-          <span style={{ fontWeight: 750, fontSize: "0.95rem" }}>
+          <span style={{ fontWeight: 700, fontSize: "0.95rem" }}>
             {value}{" "}
             <span style={{ fontSize: "0.8rem", color: "var(--muted)", fontWeight: 500 }}>
               {isExempt ? "pts" : `/ ${goal} pts`}

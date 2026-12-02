@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 export default function SendEmailPage() {
   const [preview, setPreview] = useState<string[] | null>(null);
@@ -100,7 +101,10 @@ export default function SendEmailPage() {
         <section className="hero-card">
           <div className="page-header">
             <div>
-              <p className="eyebrow">Administration</p>
+              <div className="flex items-center gap-2" style={{ marginBottom: "8px" }}>
+                <p className="eyebrow" style={{ margin: 0 }}>Administration</p>
+                <SeasonalBadge />
+              </div>
               <h1 className="page-title">Send weekly digest</h1>
               <p className="page-subtitle">
                 Sends every member their current points progress plus this week's events and any admin reminders.

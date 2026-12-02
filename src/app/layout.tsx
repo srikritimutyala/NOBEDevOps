@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import AutumnLeaves from "./components/AutumnLeaves";
+import WinterWonderland from "./components/WinterWonderland";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,10 +14,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://nobe-dev-ops.vercel.app")
+  ),
   title: "NOBE Illinois Portal",
   description: "National Organization for Business and Engineering - University of Illinois Attendance & Compliance Portal",
   icons: {
     icon: "/nobe_logo_f.svg",
+  },
+  openGraph: {
+    title: "NOBE Illinois Portal",
+    description: "National Organization for Business and Engineering - University of Illinois Attendance & Compliance Portal",
+    type: "website",
+    images: ["/nobe_logo_f.svg"],
+  },
+  twitter: {
+    card: "summary",
+    title: "NOBE Illinois Portal",
+    description: "National Organization for Business and Engineering - University of Illinois Attendance & Compliance Portal",
   },
 };
 
@@ -31,7 +46,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AutumnLeaves />
+        <WinterWonderland />
         {children}
       </body>
     </html>

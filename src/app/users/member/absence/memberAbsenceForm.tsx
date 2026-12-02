@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { createClient } from '../../../utils/supabase/client';
+import SeasonalBadge from '@/app/components/SeasonalBadge';
 
 interface AbsenceRecord {
     id: string;
@@ -241,7 +242,7 @@ export default function AbsencePage() {
                         <p className="eyebrow" style={{ margin: 0 }}>
                             Member
                         </p>
-                        <span className="fall-seasonal-badge">🍂 Fall 2026</span>
+                        <SeasonalBadge />
                     </div>
 
                     <h1 className="page-title">Absence requests</h1>

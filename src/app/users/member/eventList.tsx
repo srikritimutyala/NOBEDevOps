@@ -9,6 +9,17 @@ import { useAuth } from '../authprovider';
 import { getMemberStrikes, updateMemberProfile } from './actions';
 import LogoutButton from '../login/logout';
 import { isNewMemberMandatory, getEventPointsForMember } from '@/app/utils/eventPoints';
+import HolidayLogo from '@/app/components/HolidayLogo';
+import SeasonalBadge from '@/app/components/SeasonalBadge';
+import {
+  BellIcon,
+  BriefcaseIcon,
+  CalendarMiniIcon,
+  EventCategoryIcon,
+  GiftIcon,
+  HollyIcon,
+  OrnamentIcon,
+} from '@/app/components/HolidayIcons';
 
 interface Event {
   id: string;
@@ -34,24 +45,24 @@ interface Strike {
 }
 
 const EVENT_TYPE_CONFIG: Record<string, { label: string; color: string; borderColor: string }> = {
-  PROFESSIONAL: { label: 'Professional', color: '#FFF7ED', borderColor: '#C2410C' },
-  SOCIAL: { label: 'Social', color: '#FEF3C7', borderColor: '#D97706' },
-  SERVICE: { label: 'Service', color: '#F7FEE7', borderColor: '#4D7C0F' },
-  'SERVICE / PHILANTHROPY': { label: 'Service', color: '#F7FEE7', borderColor: '#4D7C0F' },
-  GENERAL_MEETING: { label: 'General Meeting', color: '#FAF5EE', borderColor: '#78350F' },
+  PROFESSIONAL: { label: 'Professional', color: '#EFF6FF', borderColor: '#0369A1' },
+  SOCIAL: { label: 'Social', color: '#FFF1F2', borderColor: '#9F1239' },
+  SERVICE: { label: 'Service', color: '#F0FDF4', borderColor: '#166534' },
+  'SERVICE / PHILANTHROPY': { label: 'Service', color: '#F0FDF4', borderColor: '#166534' },
+  GENERAL_MEETING: { label: 'General Meeting', color: '#F8FAFC', borderColor: '#334155' },
   MANDATORY: { label: 'Mandatory', color: '#FEF2F2', borderColor: '#B91C1C' },
   OTHER_MANDATORY: { label: 'Mandatory', color: '#FEF2F2', borderColor: '#B91C1C' },
-  GOOGLE_CALENDAR: { label: 'Google Calendar', color: '#FEF9C3', borderColor: '#CA8A04' },
-  PROJECT_MEETING: { label: 'Project Meeting', color: '#FFFBEB', borderColor: '#B45309' },
-  NEW_MEMBER_WORKSHOP: { label: 'New Member Workshop', color: '#FDF4FF', borderColor: '#9333EA' },
+  GOOGLE_CALENDAR: { label: 'Google Calendar', color: '#F0F9FF', borderColor: '#0284C7' },
+  PROJECT_MEETING: { label: 'Project Meeting', color: '#FFF1F2', borderColor: '#BE123C' },
+  NEW_MEMBER_WORKSHOP: { label: 'New Member Workshop', color: '#EEF6FC', borderColor: '#075985' },
 };
 
-const FILTER_CONFIG: Record<string, { label: string; emoji: string; color: string; borderColor: string }> = {
-  MANDATORY: { label: 'Mandatory', emoji: '⚠️', color: '#FEF2F2', borderColor: '#B91C1C' },
-  SOCIAL: { label: 'Social', emoji: '🍁', color: '#FEF3C7', borderColor: '#D97706' },
-  SERVICE: { label: 'Service', emoji: '🍂', color: '#F7FEE7', borderColor: '#4D7C0F' },
-  PROFESSIONAL: { label: 'Professional', emoji: '💼', color: '#FFF7ED', borderColor: '#C2410C' },
-  OTHER: { label: 'Other', emoji: '🌰', color: '#F5EBE1', borderColor: '#A88D79' },
+const FILTER_CONFIG: Record<string, { label: string; color: string; borderColor: string }> = {
+  MANDATORY: { label: 'Mandatory', color: '#FEF2F2', borderColor: '#B91C1C' },
+  SOCIAL: { label: 'Social', color: '#FFF1F2', borderColor: '#9F1239' },
+  SERVICE: { label: 'Service', color: '#F0FDF4', borderColor: '#166534' },
+  PROFESSIONAL: { label: 'Professional', color: '#EFF6FF', borderColor: '#0369A1' },
+  OTHER: { label: 'Other', color: '#F8FAFC', borderColor: '#475569' },
 };
 
 const FILTER_KEYS = Object.keys(FILTER_CONFIG);
@@ -72,17 +83,6 @@ function eventMatchesFilter(event: Event, selected: Set<string>): boolean {
   if (!isCoreCategory && selected.has('OTHER')) return true;
 
   return false;
-}
-
-function getEventEmoji(event: { is_mandatory?: boolean | null; event_type?: string }): string {
-  if (event.is_mandatory) return '⚠️';
-  const norm = (event.event_type || '').toUpperCase().trim();
-  if (norm === 'MANDATORY' || norm === 'OTHER_MANDATORY') return '⚠️';
-  if (norm === 'SOCIAL') return '🍁';
-  if (norm === 'SERVICE' || norm === 'SERVICE / PHILANTHROPY' || norm === 'SERVICE/PHILANTHROPY') return '🍂';
-  if (norm === 'PROFESSIONAL') return '💼';
-  if (norm === 'GOOGLE_CALENDAR') return '📅';
-  return '🌰';
 }
 
 interface MemberProfile {
@@ -451,22 +451,18 @@ export default function EventList() {
                 </Link>
               </div>
               <div className="flex items-center gap-3" style={{ marginTop: '20px' }}>
-                <img
-                  src="/nobe_logo_f.svg"
-                  alt="NOBE Illinois"
-                  style={{ width: "48px", height: "48px" }}
-                />
+                <HolidayLogo size={48} />
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: "2px" }}>
                     <p className="eyebrow" style={{ margin: 0 }}>NOBE Illinois Member Portal</p>
-                    <span className="fall-seasonal-badge">🍂 Fall 2026</span>
+                    <SeasonalBadge />
                   </div>
-                  <h1 className="page-title" style={{ fontSize: "1.8rem", margin: 0 }}>
+                  <h1 className="page-title" style={{ fontSize: "1.75rem", margin: 0 }}>
                     {member?.name ? `${member.name.split(' ')[0]}'s schedule` : 'Your event schedule'}
                   </h1>
                 </div>
               </div>
-              <p className="page-subtitle" style={{ marginTop: "8px" }}>View events, points, and absence forms for the Fall semester</p>
+              <p className="page-subtitle" style={{ marginTop: "8px" }}>View events, track your points, and submit absence forms for Winter 2026.</p>
             </div>
             <div className="action-row">
               <LogoutButton />
@@ -494,18 +490,18 @@ export default function EventList() {
                     <p className="stat-label">{isAdmin ? "Admin Account" : "Total points"}</p>
                     <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                       {isAdmin ? (
-                        <span style={{ fontSize: '10px', background: 'rgba(147, 51, 234, 0.1)', color: '#7e22ce', padding: '2px 8px', borderRadius: '12px', fontWeight: 800 }}>
+                        <span style={{ fontSize: '10px', background: '#eef6fc', color: '#075985', padding: '2px 8px', borderRadius: '9999px', fontWeight: 700 }}>
                           OFFICER / EXEMPT
                         </span>
                       ) : (
                         <>
                           {isPM && (
-                            <span style={{ fontSize: '10px', background: 'rgba(147, 51, 234, 0.1)', color: '#7e22ce', padding: '2px 8px', borderRadius: '12px', fontWeight: 700 }}>
+                            <span style={{ fontSize: '10px', background: '#eef6fc', color: '#075985', padding: '2px 8px', borderRadius: '9999px', fontWeight: 700 }}>
                               PM (4+4 Goal)
                             </span>
                           )}
                           {member.is_new_member && (
-                            <span style={{ fontSize: '10px', background: 'rgba(13, 148, 136, 0.1)', color: '#0f766e', padding: '2px 8px', borderRadius: '12px', fontWeight: 700 }}>
+                            <span style={{ fontSize: '10px', background: '#f0fdf4', color: '#166534', padding: '2px 8px', borderRadius: '9999px', fontWeight: 700 }}>
                               NEW MEMBER
                             </span>
                           )}
@@ -531,11 +527,14 @@ export default function EventList() {
                 <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
                   <div className="stat-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <p className="stat-label">💼 Professional</p>
+                      <p className="stat-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <BriefcaseIcon size={14} color="#0369a1" />
+                        <span>Professional</span>
+                      </p>
                       {isAdmin ? (
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#7e22ce' }}>Exempt</span>
+                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#075985' }}>Exempt</span>
                       ) : (member.professional_points ?? 0) >= profGoal ? (
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--success)' }}>✓ Met</span>
+                        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--success)' }}>Met</span>
                       ) : null}
                     </div>
                     <p className="stat-value">
@@ -547,11 +546,14 @@ export default function EventList() {
                   </div>
                   <div className="stat-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <p className="stat-label">🤝 + 🎉 Service & Social</p>
+                      <p className="stat-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <GiftIcon size={14} color="#be123c" />
+                        <span>Service &amp; Social</span>
+                      </p>
                       {isAdmin ? (
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#7e22ce' }}>Exempt</span>
+                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#075985' }}>Exempt</span>
                       ) : ((member.service_points ?? 0) + (member.social_points ?? 0)) >= pooledGoal ? (
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--success)' }}>✓ Met</span>
+                        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--success)' }}>Met</span>
                       ) : null}
                     </div>
                     <p className="stat-value">
@@ -631,7 +633,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">First Name</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.first_name}
                           onChange={e => setProfileForm(f => ({ ...f, first_name: e.target.value }))}
                           required
@@ -641,7 +643,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Last Name</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.last_name}
                           onChange={e => setProfileForm(f => ({ ...f, last_name: e.target.value }))}
                           required
@@ -654,7 +656,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Year</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.year}
                           onChange={e => setProfileForm(f => ({ ...f, year: e.target.value }))}
                           placeholder="e.g. Junior"
@@ -664,7 +666,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Committee</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.committee}
                           onChange={e => setProfileForm(f => ({ ...f, committee: e.target.value }))}
                           placeholder="e.g. Product development, Technology, Consulting"
@@ -677,7 +679,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">College</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.college}
                           onChange={e => setProfileForm(f => ({ ...f, college: e.target.value }))}
                           placeholder="e.g. Grainger"
@@ -687,7 +689,7 @@ export default function EventList() {
                         <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Major</label>
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-rose-400 transition-colors"
                           value={profileForm.major}
                           onChange={e => setProfileForm(f => ({ ...f, major: e.target.value }))}
                           placeholder="e.g. Computer Science"
@@ -707,7 +709,7 @@ export default function EventList() {
                       </button>
                       <button
                         type="submit"
-                        className="flex-1 py-1.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                        className="flex-1 py-1.5 text-xs font-semibold text-white bg-[#be123c] hover:bg-[#9f1239] rounded-[12px] transition-colors cursor-pointer disabled:opacity-50"
                         disabled={profileSaving}
                       >
                         {profileSaving ? 'Saving...' : 'Save changes'}
@@ -766,19 +768,20 @@ export default function EventList() {
                           {formatEventDate(event.date)} · {event.location || 'Location TBD'}
                           {event.dresscode && ` · ${event.dresscode}`}
                         </p>
-                        <p className="field-help">
-                          <span style={{ color: config.borderColor, fontWeight: '600' }}>
-                            {getEventEmoji(event)} {config.label}
+                        <p className="field-help" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+                          <span style={{ color: config.borderColor, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <EventCategoryIcon eventType={event.event_type} isMandatory={event.is_mandatory} size={13} />
+                            {config.label}
                           </span>
-                          {' · '}
-                          {effectivePts} point{effectivePts === 1 ? '' : 's'}
+                          <span>·</span>
+                          <span>{effectivePts} point{effectivePts === 1 ? '' : 's'}</span>
                           {event.is_mandatory ? (
-                            <span style={{ marginLeft: '8px', backgroundColor: '#EF5350', color: 'white', padding: '2px 6px', borderRadius: '3px', fontSize: '10px', fontWeight: '600' }}>
-                              ⚠️ Mandatory
+                            <span style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '9999px', fontSize: '10px', fontWeight: 700 }}>
+                              Mandatory
                             </span>
                           ) : isNewMandatory ? (
-                            <span style={{ marginLeft: '8px', backgroundColor: '#F59E0B', color: 'white', padding: '2px 6px', borderRadius: '3px', fontSize: '10px', fontWeight: '600' }}>
-                              ⚠️ Mandatory (New Members)
+                            <span style={{ backgroundColor: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', padding: '2px 8px', borderRadius: '9999px', fontSize: '10px', fontWeight: 700 }}>
+                              Mandatory (New Members)
                             </span>
                           ) : null}
                         </p>
@@ -921,31 +924,23 @@ export default function EventList() {
             </button>
           </div>
 
-          <div className="filter-section" style={{ marginBottom: '24px', padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '8px', position: 'relative' }}>
+          <div className="filter-section" style={{ marginBottom: '24px', padding: '16px', backgroundColor: 'var(--surface-alt)', borderRadius: 'var(--radius-subcard)', border: '1px solid var(--border)', position: 'relative' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <p style={{ fontWeight: '600', fontSize: '14px', margin: 0 }}>
-                Events: {selectedFilters.size}/{FILTER_KEYS.length} types
+              <p style={{ fontWeight: 600, fontSize: '0.875rem', margin: 0, color: 'var(--foreground)' }}>
+                Event filters ({selectedFilters.size}/{FILTER_KEYS.length} selected)
               </p>
               <button
                 type="button"
                 onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-                style={{
-                  padding: '8px 16px',
-                  fontSize: '14px',
-                  backgroundColor: '#424242',
-                  color: 'white',
-                  border: '1px solid #212121',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontWeight: '500',
-                }}
+                className="btn-secondary"
+                style={{ minHeight: '36px', padding: '0 12px', fontSize: '0.8125rem' }}
               >
-                {showFilterDropdown ? '▼ Hide Filters' : '▶ Show Filters'}
+                {showFilterDropdown ? 'Hide Filters' : 'Filter Events'}
               </button>
             </div>
 
             {showFilterDropdown && (
-              <div style={{ marginTop: '16px', padding: '12px', backgroundColor: '#ffffff', borderRadius: '4px', border: '1px solid #e0e0e0' }}>
+              <div style={{ marginTop: '12px', padding: '16px', backgroundColor: '#ffffff', borderRadius: 'var(--radius-control)', border: '1px solid var(--border)' }}>
                 <div style={{ marginBottom: '12px', display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
@@ -953,12 +948,12 @@ export default function EventList() {
                     style={{
                       padding: '6px 12px',
                       fontSize: '12px',
-                      backgroundColor: selectedFilters.size === FILTER_KEYS.length ? '#424242' : '#f0f0f0',
-                      color: selectedFilters.size === FILTER_KEYS.length ? 'white' : '#424242',
-                      border: '1px solid #e0e0e0',
-                      borderRadius: '4px',
+                      backgroundColor: selectedFilters.size === FILTER_KEYS.length ? 'var(--accent)' : 'var(--surface-alt)',
+                      color: selectedFilters.size === FILTER_KEYS.length ? '#ffffff' : 'var(--foreground)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-control)',
                       cursor: 'pointer',
-                      fontWeight: '500',
+                      fontWeight: 600,
                     }}
                   >
                     {selectedFilters.size === FILTER_KEYS.length ? 'Deselect All' : 'Select All'}
@@ -975,8 +970,9 @@ export default function EventList() {
                           display: 'flex',
                           alignItems: 'center',
                           padding: '8px 12px',
-                          borderRadius: '6px',
-                          backgroundColor: isSelected ? '#f0f0f0' : '#ffffff',
+                          borderRadius: 'var(--radius-control)',
+                          backgroundColor: isSelected ? 'var(--surface-alt)' : '#ffffff',
+                          border: '1px solid var(--border)',
                           cursor: 'pointer',
                           userSelect: 'none',
                         }}
@@ -990,23 +986,17 @@ export default function EventList() {
                             cursor: 'pointer',
                             width: '16px',
                             height: '16px',
+                            accentColor: 'var(--accent)',
                           }}
                         />
-                        <span
-                          style={{
-                            display: 'inline-block',
-                            width: '12px',
-                            height: '12px',
-                            backgroundColor: config.color,
-                            borderRadius: '2px',
-                            marginRight: '6px',
-                            border: `1px solid ${config.borderColor}`,
-                          }}
-                        />
-                        <span style={{ marginRight: '6px', fontSize: '14px' }}>
-                          {config.emoji}
+                        <span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>
+                          {key === 'MANDATORY' ? <BellIcon size={13} color="#b91c1c" /> :
+                           key === 'SOCIAL' ? <GiftIcon size={13} color="#be123c" /> :
+                           key === 'SERVICE' ? <HollyIcon size={13} /> :
+                           key === 'PROFESSIONAL' ? <BriefcaseIcon size={13} color="#0369a1" /> :
+                           <OrnamentIcon size={13} color="#b45309" />}
                         </span>
-                        <span style={{ fontSize: '13px', fontWeight: '600', color: '#333' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--foreground)' }}>
                           {config.label}
                         </span>
                       </label>
@@ -1089,7 +1079,7 @@ export default function EventList() {
                                     </div>
                                   </div>
                                   <div className="calendar-event-name" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <span style={{ fontSize: '11px', flexShrink: 0 }}>📅</span>
+                                    <CalendarMiniIcon size={11} color="#0284c7" />
                                     <span>{event.name}</span>
                                   </div>
                                   <div className="calendar-event-meta">
@@ -1122,17 +1112,17 @@ export default function EventList() {
                                     })}
                                   </div>
                                   {event.is_mandatory ? (
-                                    <span className="calendar-event-chip" style={{ backgroundColor: '#EF5350', color: 'white', fontSize: '8px', padding: '1px 6px' }}>
-                                      ⚠️ Mandatory
+                                    <span className="calendar-event-chip" style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', fontSize: '8px', padding: '1px 6px' }}>
+                                      Mandatory
                                     </span>
                                   ) : (Boolean(member?.is_new_member) && isNewMemberMandatory(event)) ? (
-                                    <span className="calendar-event-chip" style={{ backgroundColor: '#F59E0B', color: 'white', fontSize: '8px', padding: '1px 6px' }}>
-                                      ⚠️ Mandatory (New)
+                                    <span className="calendar-event-chip" style={{ backgroundColor: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', fontSize: '8px', padding: '1px 6px' }}>
+                                      Mandatory (New)
                                     </span>
                                   ) : null}
                                 </div>
-                                <div className="calendar-event-name" style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#333' }}>
-                                  <span style={{ fontSize: '11px', flexShrink: 0 }}>{getEventEmoji(event)}</span>
+                                <div className="calendar-event-name" style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--foreground)' }}>
+                                  <EventCategoryIcon eventType={event.event_type} isMandatory={event.is_mandatory} size={11} />
                                   <span>{event.name}</span>
                                   {eventConflicts.get(event.id) && (
                                     <span title="Time conflict with another event" style={{ fontSize: '0.75rem', color: '#d97706', fontWeight: 'bold' }}>(Conflict)</span>
@@ -1191,36 +1181,36 @@ export default function EventList() {
                       <div
                         style={{
                           padding: "20px",
-                          borderRadius: "18px",
+                          borderRadius: "var(--radius-subcard)",
                           border: "1px solid var(--border)",
-                          borderLeft: `5px solid ${config.borderColor}`,
+                          borderLeft: `4px solid ${config.borderColor}`,
                           background: "white",
                           display: "flex",
                           flexDirection: "column",
                           gap: "8px",
                           height: "100%",
                           position: "relative",
-                          boxShadow: "0 2px 8px rgba(0,0,0,0.01)"
+                          boxShadow: "var(--shadow-sm)"
                         }}
                       >
                         {/* Status Badges */}
                         <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                           {isUpcoming ? (
-                            <span style={{ fontSize: "0.7rem", padding: "2px 6px", borderRadius: "10px", background: "rgba(63,122,83,0.08)", color: "var(--success)", fontWeight: "700" }}>Upcoming</span>
+                            <span style={{ fontSize: "0.7rem", padding: "2px 8px", borderRadius: "9999px", background: "#f0fdf4", color: "var(--success)", fontWeight: "700" }}>Upcoming</span>
                           ) : (
-                            <span style={{ fontSize: "0.7rem", padding: "2px 6px", borderRadius: "10px", background: "rgba(107,108,112,0.06)", color: "var(--muted)", fontWeight: "700" }}>Completed</span>
+                            <span style={{ fontSize: "0.7rem", padding: "2px 8px", borderRadius: "9999px", background: "var(--surface-alt)", color: "var(--muted)", fontWeight: "700" }}>Completed</span>
                           )}
                           {event.is_mandatory ? (
-                            <span style={{ fontSize: "0.7rem", padding: "2px 6px", borderRadius: "10px", background: "rgba(154,59,49,0.08)", color: "var(--danger)", fontWeight: "700" }}>⚠️ Mandatory</span>
+                            <span style={{ fontSize: "0.7rem", padding: "2px 8px", borderRadius: "9999px", background: "#fef2f2", color: "var(--danger)", fontWeight: "700" }}>Mandatory</span>
                           ) : isNewMandatory ? (
-                            <span style={{ fontSize: "0.7rem", padding: "2px 6px", borderRadius: "10px", background: "rgba(217,119,6,0.12)", color: "#b45309", fontWeight: "700" }}>⚠️ Mandatory (New Members)</span>
+                            <span style={{ fontSize: "0.7rem", padding: "2px 8px", borderRadius: "9999px", background: "#fffbeb", color: "#b45309", fontWeight: "700" }}>Mandatory (New Members)</span>
                           ) : null}
                         </div>
 
-                        <strong style={{ fontSize: "1.05rem", color: "#111", display: "flex", alignItems: "center", gap: "6px", lineHeight: "1.3" }}>
+                        <strong style={{ fontSize: "1.05rem", color: "var(--foreground)", display: "flex", alignItems: "center", gap: "6px", lineHeight: "1.3" }}>
                           {event.name}
                           {!isGCal && eventConflicts.get(event.id) && (
-                            <span title="Time conflict with another event" style={{ fontSize: '0.85rem', color: '#d97706', fontWeight: 'bold' }}>(Conflict)</span>
+                            <span title="Time conflict with another event" style={{ fontSize: '0.85rem', color: '#b45309', fontWeight: 'bold' }}>(Conflict)</span>
                           )}
                         </strong>
 
@@ -1233,9 +1223,9 @@ export default function EventList() {
                           </p>
                         )}
 
-                        <div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid #f9f9f9", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.8rem", fontWeight: "600", color: "var(--muted)" }}>
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <span>{getEventEmoji(event)}</span>
+                        <div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.8rem", fontWeight: "600", color: "var(--muted)" }}>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <EventCategoryIcon eventType={event.event_type} isMandatory={event.is_mandatory} size={13} />
                             <span>{config.label}</span>
                           </span>
                           <span>{effectivePts} pt{effectivePts === 1 ? '' : 's'}</span>

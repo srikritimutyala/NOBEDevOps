@@ -7,6 +7,8 @@ import { createClient } from "@/app/utils/supabase/client";
 import { useAuth } from "../../authprovider";
 import RequireAuth from "../../RequireAuth";
 import { isNewMemberMandatory, getEventPointsForMember } from "@/app/utils/eventPoints";
+import HolidayLogo from "@/app/components/HolidayLogo";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 type EventItem = {
   id: string;
@@ -230,13 +232,13 @@ function EventDetailsClient() {
             ← Back to Schedule
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span className="fall-seasonal-badge">🍂 Fall 2026</span>
-            <img src="/nobe_logo_f.svg" alt="NOBE" style={{ width: "36px", height: "36px" }} />
+            <SeasonalBadge />
+            <HolidayLogo size={38} />
           </div>
         </div>
 
         {/* Event Header Panel */}
-        <section className="hero-card" style={{ background: "linear-gradient(135deg, var(--surface-strong) 0%, rgba(255,251,247,0.75) 100%)", borderRadius: "24px", padding: "24px" }}>
+        <section className="hero-card" style={{ borderRadius: "var(--radius-card)", padding: "24px" }}>
           <div>
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "8px" }}>
               <span style={{ fontSize: "0.75rem", padding: "3px 8px", background: "var(--surface-alt)", color: "var(--foreground)", borderRadius: "6px", fontWeight: "600" }}>

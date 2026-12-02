@@ -4,6 +4,8 @@ import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/app/utils/supabase/client';
+import HolidayLogo from '@/app/components/HolidayLogo';
+import SeasonalBadge from '@/app/components/SeasonalBadge';
 
 function ResetPasswordForm() {
   const supabase = createClient();
@@ -96,12 +98,10 @@ function ResetPasswordForm() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <img
-          src="/nobe_logo_f.svg"
-          alt="NOBE Illinois"
-          className="brand-logo brand-logo-header"
-          style={{ width: '150px', height: '150px' }}
-        />
+        <div style={{ marginBottom: '16px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
+          <HolidayLogo size={76} />
+          <SeasonalBadge />
+        </div>
         <h1 className="page-title" style={{ fontSize: '2.2rem' }}>Set new password</h1>
         <p className="page-subtitle">
           {success

@@ -5,6 +5,8 @@ import Link from "next/link";
 import QRCode from "react-qr-code";
 import { createClient } from "@/app/utils/supabase/client";
 import { useRouter } from "next/navigation";
+import HolidayLogo from "@/app/components/HolidayLogo";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 export type AdminDashboardProps = {
   adminName: string;
@@ -371,18 +373,14 @@ export default function AdminDashboard({
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4">
         <div>
           <div className="flex items-center gap-3">
-            <img
-              src="/nobe_logo_f.svg"
-              alt="NOBE Illinois"
-              style={{ width: "52px", height: "52px" }}
-            />
+            <HolidayLogo size={48} />
             <div>
               <div className="flex items-center gap-2" style={{ marginBottom: "2px" }}>
                 <p className="eyebrow" style={{ margin: 0 }}>Administration</p>
-                <span className="fall-seasonal-badge">🍁 Fall 2026</span>
+                <SeasonalBadge />
               </div>
-              <h1 className="page-title" style={{ fontSize: "2.4rem", fontWeight: 800 }}>
-                Welcome back, {adminName}!
+              <h1 className="page-title" style={{ fontSize: "2.25rem", fontWeight: 700 }}>
+                Welcome back, {adminName}
               </h1>
             </div>
           </div>
@@ -423,7 +421,7 @@ export default function AdminDashboard({
 
       {/* Top Row: Quick Stats */}
       <section className="stats-grid">
-        <Link href="/users/admin/reviewMemberStats" className="stat-card hover:-translate-y-0.5 transition-all">
+        <Link href="/users/admin/reviewMemberStats" className="stat-card transition-colors hover:border-[#c8d6e4]">
           <div className="flex justify-between items-start">
             <div>
               <p className="stat-label">Total Members</p>
@@ -432,7 +430,7 @@ export default function AdminDashboard({
           </div>
         </Link>
 
-        <Link href="/users/admin/viewAllEvents" className="stat-card hover:-translate-y-0.5 transition-all">
+        <Link href="/users/admin/viewAllEvents" className="stat-card transition-colors hover:border-[#c8d6e4]">
           <div className="flex justify-between items-start">
             <div>
               <p className="stat-label">Upcoming Events</p>
@@ -479,7 +477,7 @@ export default function AdminDashboard({
                     <div className="mt-1.5 flex items-center justify-center">
                       {item.type === "absence_requests" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-blue-500"></span>}
                       {item.type === "missing_checkin" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>}
-                      {item.type === "strikes_unprocessed" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-purple-500"></span>}
+                      {item.type === "strikes_unprocessed" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-sky-600"></span>}
                       {item.type === "two_strikes" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>}
                       {item.type === "email_failures" && <span className="inline-block w-2.5 h-2.5 rounded-full bg-slate-500"></span>}
                     </div>
@@ -527,7 +525,7 @@ export default function AdminDashboard({
                           <button
                             onClick={triggerStrikeProcessor}
                             disabled={isProcessingStrikes}
-                            className="text-xs font-bold text-amber-600 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl border border-amber-200 transition-colors"
+                            className="text-xs font-semibold text-[#9f1239] bg-[#fff1f2] hover:bg-[#ffe4e6] px-3 py-1.5 rounded-[10px] border border-[#fecdd3] transition-colors cursor-pointer"
                           >
                             {isProcessingStrikes ? "Running..." : "Process Now"}
                           </button>
@@ -569,7 +567,7 @@ export default function AdminDashboard({
             {upcomingEvents.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-slate-400 text-center">
                 <p className="text-xs text-slate-500">No upcoming events scheduled.</p>
-                <Link href="/users/admin/createEvent" className="text-xs text-amber-600 font-bold hover:underline mt-2">
+                <Link href="/users/admin/createEvent" className="text-xs text-[#9f1239] font-semibold hover:underline mt-2">
                   Create Event →
                 </Link>
               </div>
@@ -672,35 +670,35 @@ export default function AdminDashboard({
             <div className="grid grid-cols-2 gap-3 mt-5">
               <Link
                 href="/users/admin/createEvent"
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer"
               >
                 Create Event
               </Link>
 
               <button
                 onClick={() => setIsQrSelectorOpen(true)}
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer"
               >
                 Generate QR
               </button>
 
               <Link
                 href="/users/admin/bulkAdd"
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer"
               >
                 Bulk Add
               </Link>
 
               <Link
                 href="/users/admin/reviewAbsence"
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer"
               >
                 Review Absences
               </Link>
 
               <Link
                 href="/users/admin/send-email"
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer"
               >
                 Email Members
               </Link>
@@ -708,7 +706,7 @@ export default function AdminDashboard({
               <button
                 onClick={triggerStrikeProcessor}
                 disabled={isProcessingStrikes}
-                className="quick-action-card flex flex-col items-center justify-center p-4 bg-amber-50 hover:bg-amber-100 text-black border border-amber-200/50 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 text-center cursor-pointer disabled:opacity-60"
+                className="quick-action-card flex flex-col items-center justify-center p-4 bg-[#fff8f5] hover:bg-[#fff1f2] border border-[#eadcd4] hover:border-[#fecdd3] rounded-[14px] transition-colors text-center cursor-pointer disabled:opacity-60"
               >
                 {isProcessingStrikes ? "Running..." : "Process Strikes"}
               </button>
@@ -797,7 +795,7 @@ export default function AdminDashboard({
               {/* Professional */}
               <div>
                 <div className="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                  <span>💼 Professional Requirement (5 pts)</span>
+                  <span>Professional Requirement (5 pts)</span>
                   <span>
                     {clubProgress.professionalCompleted} / {clubProgress.totalMembers} Members Finished (
                     {clubProgress.totalMembers > 0
@@ -808,7 +806,7 @@ export default function AdminDashboard({
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/50">
                   <div
-                    className="h-full rounded-full bg-amber-500 transition-all duration-500"
+                    className="h-full rounded-full bg-sky-700 transition-all duration-500"
                     style={{
                       width: `${
                         clubProgress.totalMembers > 0
@@ -823,7 +821,7 @@ export default function AdminDashboard({
               {/* Service & Social (Pooled) */}
               <div>
                 <div className="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                  <span>🤝 + 🎉 Service & Social (Pooled - 5 pts)</span>
+                  <span>Service &amp; Social (Pooled - 5 pts)</span>
                   <span>
                     {clubProgress.serviceSocialCompleted ?? clubProgress.socialCompleted} / {clubProgress.totalMembers} Members Finished (
                     {clubProgress.totalMembers > 0
@@ -834,7 +832,7 @@ export default function AdminDashboard({
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/50">
                   <div
-                    className="h-full rounded-full bg-purple-500 transition-all duration-500"
+                    className="h-full rounded-full bg-[#be123c] transition-all duration-500"
                     style={{
                       width: `${
                         clubProgress.totalMembers > 0
@@ -849,7 +847,7 @@ export default function AdminDashboard({
               {/* All Requirements Finished */}
               <div>
                 <div className="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                  <span>🏆 All Requirements Completed (10 pts total)</span>
+                  <span>All Requirements Completed (10 pts total)</span>
                   <span>
                     {clubProgress.allCompleted ?? quickStats.completedRequirements} / {clubProgress.totalMembers} Members Finished (
                     {clubProgress.totalMembers > 0
@@ -973,10 +971,10 @@ export default function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setActivityFilter("events")}
-                  className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 text-[11px] font-bold rounded-[10px] transition-colors cursor-pointer ${
                     activityFilter === "events"
-                      ? "bg-purple-600 text-white shadow-xs"
-                      : "bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200/60"
+                      ? "bg-sky-700 text-white"
+                      : "bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200"
                   }`}
                 >
                   Events ({activityCounts.events})
@@ -1019,7 +1017,7 @@ export default function AdminDashboard({
                     <span className="shrink-0 mt-1.5 flex items-center justify-center">
                       {activity.type === "checkin" && <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>}
                       {(activity.type === "drop" || activity.type === "absence") && <span className="inline-block w-2 h-2 rounded-full bg-amber-500"></span>}
-                      {(activity.type === "event_create" || activity.type === "admin_event") && <span className="inline-block w-2 h-2 rounded-full bg-purple-500"></span>}
+                      {(activity.type === "event_create" || activity.type === "admin_event") && <span className="inline-block w-2 h-2 rounded-full bg-sky-600"></span>}
                       {activity.type === "csv_import" && <span className="inline-block w-2 h-2 rounded-full bg-indigo-500"></span>}
                       {activity.type === "strike" && <span className="inline-block w-2 h-2 rounded-full bg-rose-500"></span>}
                     </span>
@@ -1033,7 +1031,7 @@ export default function AdminDashboard({
                           <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">Drop</span>
                         )}
                         {(activity.type === "event_create" || activity.type === "admin_event") && (
-                          <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-100">Event Added</span>
+                          <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-800 border border-sky-200">Event Added</span>
                         )}
                         {activity.type === "strike" && (
                           <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-100">Strike</span>
@@ -1162,7 +1160,7 @@ export default function AdminDashboard({
             <div className="flex gap-2.5 mt-5">
               <button
                 onClick={handleDownloadQrCode}
-                className="flex-1 btn font-bold py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl shadow-xs transition-colors text-center text-xs cursor-pointer"
+                className="flex-1 btn font-semibold py-2.5 text-center text-xs cursor-pointer"
               >
                 Download PNG
               </button>
@@ -1211,7 +1209,7 @@ export default function AdminDashboard({
                         {new Date(evt.date).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className="text-amber-500 font-bold">Select →</span>
+                    <span className="text-[#9f1239] font-semibold">Select →</span>
                   </button>
                 ))
               )}

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/app/utils/supabase/server";
 import AdminGuard from "../../../AdminGuard";
 import { addStrike } from "../../actions";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 type AddStrikePageProps = {
     params: Promise<{
@@ -36,11 +37,14 @@ export default async function AddStrikePage({ params }: AddStrikePageProps) {
         <AdminGuard>
             <main className="app-shell">
                 <div className="page-frame flex w-full flex-col gap-6">
-                    <header className="rounded-[2rem] border border-[color:var(--border)] bg-[linear-gradient(145deg,rgba(229,138,39,0.12),rgba(255,251,247,0.88))] p-6 shadow-[0_28px_80px_rgba(79,80,82,0.12)] backdrop-blur">
+                    <header className="hero-card">
                         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                             <div className="space-y-2">
-                                <p className="eyebrow">Administration</p>
-                                <h1 className="page-title" style={{ fontSize: "clamp(2.2rem,4vw,3.4rem)" }}>
+                                <div className="flex items-center gap-2">
+                                    <p className="eyebrow" style={{ margin: 0 }}>Administration</p>
+                                    <SeasonalBadge />
+                                </div>
+                                <h1 className="page-title">
                                     Add Strike
                                 </h1>
                                 <p className="max-w-2xl text-sm leading-6 text-[color:var(--muted)]">
@@ -54,8 +58,8 @@ export default async function AddStrikePage({ params }: AddStrikePageProps) {
                         </div>
                     </header>
 
-                    <section className="rounded-[2rem] border border-[color:var(--border)] bg-[linear-gradient(180deg,rgba(255,251,247,0.88),rgba(244,236,230,0.82))] p-6 shadow-[0_24px_60px_rgba(79,80,82,0.1)] backdrop-blur">
-                        <div className="mb-6 rounded-3xl border border-[color:var(--border)] bg-[rgba(255,251,247,0.62)] p-5">
+                    <section className="panel">
+                        <div className="mb-6 rounded-[12px] border border-[color:var(--border)] bg-[var(--surface-alt)] p-4">
                             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[color:var(--accent)]">
                                 Selected member
                             </p>

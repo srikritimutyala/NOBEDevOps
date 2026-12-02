@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import QRCode from "react-qr-code";
 import { createClient } from "@/app/utils/supabase/client";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 const supabase = createClient();
 
@@ -768,7 +769,7 @@ function CreateEventContent() {
             <div>
               <div className="flex items-center gap-2" style={{ marginBottom: "8px" }}>
                 <p className="eyebrow" style={{ margin: 0 }}>Administration</p>
-                <span className="fall-seasonal-badge">🍁 Fall 2026</span>
+                <SeasonalBadge />
               </div>
               <h1 className="page-title">
                 {eventId ? "Edit event" : isBulkMode ? "Bulk Add Events" : "Create an event"}

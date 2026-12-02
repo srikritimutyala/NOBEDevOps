@@ -2,6 +2,7 @@ import { createClient } from "@/app/utils/supabase/server";
 import Link from "next/link";
 import AdminGuard from "../AdminGuard";
 import ReviewAbsenceClient, { type ReviewAbsenceItem } from "./reviewAbsenceClient";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -91,7 +92,7 @@ export default async function ReviewAbsence() {
         <header>
           <div className="flex items-center gap-2" style={{ marginBottom: "8px" }}>
             <p className="eyebrow" style={{ margin: 0 }}>Administration</p>
-            <span className="fall-seasonal-badge">🍁 Fall 2026</span>
+            <SeasonalBadge />
           </div>
           <h1 className="page-title" style={{ fontSize: "2.7rem" }}>Review absences</h1>
           <p className="page-subtitle">

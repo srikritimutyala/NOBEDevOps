@@ -3,6 +3,8 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { createClient } from "@/app/utils/supabase/client";
+import HolidayLogo from "@/app/components/HolidayLogo";
+import SeasonalBadge from "@/app/components/SeasonalBadge";
 
 function ConfirmEmailInner() {
   const searchParams = useSearchParams();
@@ -44,12 +46,10 @@ function ConfirmEmailInner() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <img
-          src="/nobe_logo_f.svg"
-          alt="NOBE Illinois"
-          className="brand-logo brand-logo-header"
-          style={{ width: '120px', height: '120px' }}
-        />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "16px", gap: "12px" }}>
+          <HolidayLogo size={76} />
+          <SeasonalBadge />
+        </div>
         <h1 className="page-title" style={{ fontSize: "2rem", textAlign: "center", marginBottom: "8px" }}>
           Confirm your email
         </h1>

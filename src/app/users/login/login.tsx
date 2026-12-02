@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/app/utils/supabase/client';
 import { useAuth } from '@/app/users/authprovider';
 import { isAllowedEmail, isTestAdminEmail } from '@/app/utils/emailValidation';
+import HolidayLogo from '@/app/components/HolidayLogo';
+import SeasonalBadge from '@/app/components/SeasonalBadge';
 
 export default function LoginForm() {
   const supabase = createClient();
@@ -214,14 +216,11 @@ export default function LoginForm() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <img
-          src="/nobe_logo_f.svg"
-          alt="NOBE Illinois"
-          className="brand-logo brand-logo-header"
-          style={{ width: '130px', height: '130px', marginBottom: '12px' }}
-        />
+        <div style={{ marginBottom: '16px' }}>
+          <HolidayLogo size={80} />
+        </div>
         <div style={{ marginBottom: '8px' }}>
-          <span className="fall-seasonal-badge">🍂 Fall 2026 Edition</span>
+          <SeasonalBadge />
         </div>
         <h1 className="page-title" style={{ fontSize: '2.4rem' }}>
           {mode === 'forgot' ? 'Reset Password' : 'NOBE Attendance Portal'}
